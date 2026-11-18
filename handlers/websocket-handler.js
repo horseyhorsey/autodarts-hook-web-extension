@@ -113,6 +113,17 @@ function publishToWebSocket(data) {
   }
 }
 
+function getWsState() {
+  if (!wsConnection) return 'no-connection';
+  switch (wsConnection.readyState) {
+    case WebSocket.CONNECTING: return 'connecting';
+    case WebSocket.OPEN: return 'connected';
+    case WebSocket.CLOSING: return 'closing';
+    case WebSocket.CLOSED: return 'closed';
+    default: return String(wsConnection.readyState);
+  }
+}
+
 function initWebSocket(newSettings, logFns) {
   settings = newSettings;
   logDebug = logFns.logDebug;
@@ -128,6 +139,7 @@ self.websocketHandler = {
   publishToWebSocket,
   wsEnqueue,
   flushWsQueue,
+  getWsState,
   get wsAutoAttempts() { return wsAutoAttempts; },
   get WS_AUTO_RETRY_MAX() { return WS_AUTO_RETRY_MAX; }
 };

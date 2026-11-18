@@ -283,14 +283,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'signalr-ping') {
     let wsStatus = 'no-connection';
     try {
-      if (wsConnection) {
-        switch (wsConnection.readyState) {
-          case WebSocket.CONNECTING: wsStatus = 'connecting'; break;
-          case WebSocket.OPEN: wsStatus = 'connected'; break;
-          case WebSocket.CLOSING: wsStatus = 'closing'; break;
-          case WebSocket.CLOSED: wsStatus = 'closed'; break;
-          default: wsStatus = String(wsConnection.readyState);
-        }
+      if (websocketHandler && typeof websocketHandler.getWsState === 'function') {
+        wsStatus = websocketHandler.getWsState();
       }
     } catch (e) { wsStatus = 'unknown'; }
     // Use signalrHandler.getConnectionState for accurate status

@@ -11,6 +11,16 @@
 
     const originalGetter = property.get;
 
+    function sanitizeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.searchParams.has('code')) parsed.searchParams.set('code', 'redacted');
+        return parsed.toString();
+      } catch (e) {
+        return url;
+      }
+    }
+
     function interceptMessageData() {
       // Check if this is a WebSocket message
       const isWebSocket = this.currentTarget instanceof WebSocket;
@@ -25,7 +35,7 @@
         // assume string messages are JSON
         window.dispatchEvent(new CustomEvent('autodarts-incoming', {
           detail: {
-            url: (this.currentTarget).url,
+            url: sanitizeUrl((this.currentTarget).url),
             data: typeof messageData === 'string' ? messageData : '(binary data)',
             timestamp: new Date().toISOString(),
           },
@@ -46,7 +56,7 @@
         // assume string messages are JSON
         window.dispatchEvent(new CustomEvent('autodarts-outgoing', {
           detail: {
-            url: this.url,
+            url: sanitizeUrl(this.url),
             data: typeof data === 'string' ? data : '(binary data)',
             timestamp: new Date().toISOString(),
           },

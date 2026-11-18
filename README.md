@@ -1,17 +1,12 @@
 # Autodarts Hook
 
-## How it works
-- Content script (`content.js`) is injected into matching pages and inserts `autodarts-capture.js` into the page context.
-- `autodarts-capture.js` patches the `MessageEvent.prototype.data` getter and `WebSocket.prototype.send` to dispatch `autodarts-incoming` and `autodarts-outgoing` events on the `window`.
-- The content script listens for those events and logs the `event.detail` to the console.
-
 ![Options Screen](./screen.jpg)
 
 ## How to load locally
 1. Open Chrome and go to `chrome://extensions`
 2. Enable "Developer mode"
 3. Click "Load unpacked" and select this folder
-4. Open the page you want to observe (for example `https://play.autodarts.io/`) and open DevTools (F12) -> Console. 
+4. Open the page you want to observe (for example `https://play.autodarts.com/`) and open DevTools (F12) -> Console. 
 You should see logs from the extension if activated.
 If you want console logs enable in the options
 
