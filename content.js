@@ -23,9 +23,9 @@ console.log('[Autodarts Hook] Content script running');
     signalRPublishOutgoing: false,
     signalRHubUrl: '',
     signalRMethod: 'Publish'
-    ,websocketEnabled: false
-    ,websocketUrl: ''
-    ,websocketPublishIncoming: false
+    ,websocketEnabled: true
+    ,websocketUrl: 'ws://127.0.0.1:3333/'
+    ,websocketPublishIncoming: true
     ,websocketPublishOutgoing: false
     ,signalRVerboseLogging: false
     ,websocketVerboseLogging: false

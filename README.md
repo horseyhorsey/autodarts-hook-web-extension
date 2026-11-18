@@ -24,6 +24,7 @@ If you want console logs enable in the options
 
 ## WebSocket publishing
  - Publish captured messages to a plain WebSocket server (useful for local clients).
+ - This is the default publisher: WebSocket publishing is enabled out of the box with `ws://127.0.0.1:3333/` and incoming messages enabled. SignalR publishing is disabled by default.
  - The Options page includes a "WebSocket publishing" section where you can:
      - Enable/disable WebSocket publishing
      - Configure a WebSocket URL (e.g. `ws://localhost:3000/`)

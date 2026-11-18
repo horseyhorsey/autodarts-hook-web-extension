@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Autodarts Hook",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hook into the AutoDarts channel messages and forward game events to a WebSocket or SignalR (websockets).",
   "permissions": ["storage"],
   "host_permissions": [

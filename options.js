@@ -11,9 +11,9 @@ const DEFAULT_OPTIONS = {
   signalRPublishIncoming: false,
   signalRPublishOutgoing: false
   ,signalRVerboseLogging: false
-  ,websocketEnabled: false
-  ,websocketUrl: ''
-  ,websocketPublishIncoming: false
+  ,websocketEnabled: true
+  ,websocketUrl: 'ws://127.0.0.1:3333/'
+  ,websocketPublishIncoming: true
   ,websocketPublishOutgoing: false
   ,websocketVerboseLogging: false
 };
