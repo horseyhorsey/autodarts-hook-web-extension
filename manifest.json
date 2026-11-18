@@ -5,9 +5,9 @@
   "description": "Hook into the AutoDarts channel messages and forward game events to a WebSocket or SignalR (websockets).",
   "permissions": ["storage"],
   "host_permissions": [
-    "https://play.autodarts.io/*",
-    "https://*.autodarts.io/*",
-    "https://play.ws.autodarts.io/*",
+    "https://play.autodarts.com/*",
+    "https://*.autodarts.com/*",
+    "https://play.ws.autodarts.com/*",
     "http://localhost/*",
     "http://127.0.0.1/*",
     "https://localhost/*"
@@ -15,12 +15,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://play.autodarts.io/*",
-        "https://*.autodarts.io/*",
-        "https://play.ws.autodarts.io/*",
-        "http://localhost/*",
-        "http://127.0.0.1/*",
-        "https://localhost/*"
+        "https://play.autodarts.com/*",
+        "https://*.autodarts.com/*",
+        "https://play.ws.autodarts.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start",
@@ -31,12 +28,9 @@
     {
       "resources": ["autodarts-capture.js"],
       "matches": [
-        "https://play.autodarts.io/*",
-        "https://*.autodarts.io/*",
-        "https://play.ws.autodarts.io/*",
-        "http://localhost/*",
-        "http://127.0.0.1/*",
-        "https://localhost/*"
+        "https://play.autodarts.com/*",
+        "https://*.autodarts.com/*",
+        "https://play.ws.autodarts.com/*"
       ]
     }
   ]
