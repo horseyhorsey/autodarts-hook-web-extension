@@ -13,7 +13,8 @@ If you want console logs enable in the options
 ## Options
  - "Listen incoming" / "Listen outgoing" control whether the extension attaches its message listeners for incoming/outgoing websocket events.
  - "Log incoming" / "Log outgoing" control whether captured messages are written to the developer console (useful for debugging).
- - Channel filtering has been removed from the extension. All captured messages are forwarded to configured publishers; consumers should perform any filtering they need.
+ - "Exclude channels from console log" is a comma-separated list of channel prefixes (default `autodarts.friends`) that are not written to the developer console. It only affects logging; excluded messages are still forwarded to publishers.
+ - Channel filtering has been removed from publishing. All captured messages are forwarded to configured publishers; consumers should perform any filtering they need.
 
 ## SignalR publishing
  - The extension can optionally publish captured websocket messages to a SignalR hub. In the Options page you'll find a "SignalR publishing" section where you can:

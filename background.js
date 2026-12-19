@@ -13,6 +13,7 @@ const DEFAULTS = {
   ,websocketPublishIncoming: true
   ,websocketPublishOutgoing: false
   ,websocketVerboseLogging: false
+  ,logExcludeChannels: 'autodarts.friends'
 };
 
 let settings = Object.assign({}, DEFAULTS);

@@ -29,6 +29,7 @@ console.log('[Autodarts Hook] Content script running');
     ,websocketPublishOutgoing: false
     ,signalRVerboseLogging: false
     ,websocketVerboseLogging: false
+    ,logExcludeChannels: 'autodarts.friends'
     };
 
     // Handler references so we can add/remove them dynamically
@@ -106,6 +107,24 @@ console.log('[Autodarts Hook] Content script running');
       return null;
     }
 
+    // Console log filter: comma-separated channel prefixes to keep out of the
+    // developer console. Matching is exact or dotted-prefix, case-insensitive.
+    let logExcludePrefixes = [];
+
+    function parseLogExcludeChannels(value) {
+      if (!value) return [];
+      return String(value)
+        .split(',')
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean);
+    }
+
+    function isLogExcluded(channel) {
+      if (!channel || logExcludePrefixes.length === 0) return false;
+      const ch = String(channel).toLowerCase();
+      return logExcludePrefixes.some(prefix => ch === prefix || ch.startsWith(prefix + '.'));
+    }
+
     function createIncomingHandler() {
       if (incomingHandler) return incomingHandler;
       incomingHandler = (event) => {
@@ -113,7 +132,7 @@ console.log('[Autodarts Hook] Content script running');
           // Compute channel cheaply; include it in the message to avoid background parsing
           let channel = null;
           try { channel = extractChannelFromData(event.detail && event.detail.data); } catch (e) { /* ignore */ }
-          if (currentOptions.logIncoming) {
+          if (currentOptions.logIncoming && !isLogExcluded(channel)) {
             console.log('[Autodarts Hook][Incoming]', event.detail);
           }
           // Forward to background for optional SignalR publishing
@@ -140,7 +159,7 @@ console.log('[Autodarts Hook] Content script running');
           // Compute channel cheaply; include it in the message to avoid background parsing
           let channel = null;
           try { channel = extractChannelFromData(event.detail && event.detail.data); } catch (e) { /* ignore */ }
-          if (currentOptions.logOutgoing) {
+          if (currentOptions.logOutgoing && !isLogExcluded(channel)) {
             console.log('[Autodarts Hook][Outgoing]', event.detail);
           }
           try {
@@ -189,6 +208,7 @@ console.log('[Autodarts Hook] Content script running');
       const opts = Object.assign({}, DEFAULT_OPTIONS, options || {});
   // keep a reference to the currently applied options so handlers can inspect flags
   currentOptions = opts;
+  logExcludePrefixes = parseLogExcludeChannels(opts.logExcludeChannels);
   // Attach incoming handler if either listening or SignalR publishing for incoming is enabled
   if (opts.listenIncoming || opts.signalRPublishIncoming || opts.websocketPublishIncoming) attachIncoming(); else detachIncoming();
   // Attach outgoing handler if either listening or SignalR publishing for outgoing is enabled
@@ -213,6 +233,7 @@ console.log('[Autodarts Hook] Content script running');
         const newOpts = {};
         if (changes.logIncoming) newOpts.logIncoming = changes.logIncoming.newValue;
         if (changes.logOutgoing) newOpts.logOutgoing = changes.logOutgoing.newValue;
+        if (changes.logExcludeChannels) newOpts.logExcludeChannels = changes.logExcludeChannels.newValue;
   if (changes.listenIncoming) newOpts.listenIncoming = changes.listenIncoming.newValue;
   if (changes.listenOutgoing) newOpts.listenOutgoing = changes.listenOutgoing.newValue;
         if (changes.signalRPublishIncoming) newOpts.signalRPublishIncoming = changes.signalRPublishIncoming.newValue;
@@ -229,8 +250,7 @@ console.log('[Autodarts Hook] Content script running');
       });
     } else {
       // Fallback: no storage available
-      attachIncoming();
-      attachOutgoing();
+      applyOptions(Object.assign({}, DEFAULT_OPTIONS));
     }
   } catch (error) {
     console.error('[Autodarts Hook] Content script error', error);

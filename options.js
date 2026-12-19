@@ -16,6 +16,7 @@ const DEFAULT_OPTIONS = {
   ,websocketPublishIncoming: true
   ,websocketPublishOutgoing: false
   ,websocketVerboseLogging: false
+  ,logExcludeChannels: 'autodarts.friends'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const logIncomingEl = document.getElementById('logIncoming');
   const listenOutgoingEl = document.getElementById('listenOutgoing');
   const logOutgoingEl = document.getElementById('logOutgoing');
+  const logExcludeChannelsEl = document.getElementById('logExcludeChannels');
   const sigEnabled = document.getElementById('signalREnabled');
   const sigHub = document.getElementById('signalRHubUrl');
   const sigMethod = document.getElementById('signalRMethod');
@@ -73,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
         logIncomingEl.checked = !!values.logIncoming;
         listenOutgoingEl.checked = !!values.listenOutgoing;
         logOutgoingEl.checked = !!values.logOutgoing;
+        if (logExcludeChannelsEl) logExcludeChannelsEl.value = values.logExcludeChannels || '';
         sigEnabled.checked = !!values.signalREnabled;
         sigHub.value = values.signalRHubUrl || '';
         sigMethod.value = values.signalRMethod || 'Publish';
@@ -93,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
       logIncomingEl.checked = DEFAULT_OPTIONS.logIncoming;
       listenOutgoingEl.checked = DEFAULT_OPTIONS.listenOutgoing;
       logOutgoingEl.checked = DEFAULT_OPTIONS.logOutgoing;
+      if (logExcludeChannelsEl) logExcludeChannelsEl.value = DEFAULT_OPTIONS.logExcludeChannels;
     }
   }
 
@@ -102,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       logIncoming: logIncomingEl.checked,
       listenOutgoing: listenOutgoingEl.checked,
       logOutgoing: logOutgoingEl.checked,
+      logExcludeChannels: logExcludeChannelsEl ? logExcludeChannelsEl.value : '',
       signalREnabled: sigEnabled.checked,
       signalRHubUrl: sigHub.value,
       signalRMethod: sigMethod.value,
@@ -129,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
   logIncomingEl.addEventListener('change', saveOptions);
   listenOutgoingEl.addEventListener('change', () => { updatePublishControls(); saveOptions(); });
   logOutgoingEl.addEventListener('change', saveOptions);
+  if (logExcludeChannelsEl) logExcludeChannelsEl.addEventListener('change', saveOptions);
   sigEnabled.addEventListener('change', saveOptions);
   sigHub.addEventListener('change', saveOptions);
   sigMethod.addEventListener('change', saveOptions);
